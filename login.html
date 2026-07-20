@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Register — ABHI & ACHAL</title>
+  <meta name="description" content="Login or create an account at ABHI & ACHAL to access exclusive deals and track your orders." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    /* Left visual panel */
+    .auth-visual {
+      background: linear-gradient(135deg, #0a0a18 0%, #1a0a30 50%, #0d1a3a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-visual::before {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    }
+    .auth-visual::after {
+      content: '';
+      position: absolute;
+      bottom: 20%;
+      right: 10%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(74,144,226,0.1) 0%, transparent 70%);
+    }
+    .auth-visual-content { position: relative; z-index: 1; text-align: center; }
+    .auth-logo-big { width: 80px; height: 80px; background: var(--gold-gradient); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#0D0D1A; margin: 0 auto 28px; box-shadow: 0 0 40px rgba(201,168,76,0.3); }
+    .auth-visual h2 { font-size: 32px; margin-bottom: 16px; }
+    .auth-visual p { font-size: 15px; color: var(--text-secondary); max-width: 320px; line-height: 1.7; }
+    .auth-features { display: flex; flex-direction: column; gap: 14px; margin-top: 40px; width: 100%; max-width: 340px; }
+    .auth-feature { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-md); }
+    .auth-feature .feat-icon { font-size: 24px; }
+    .auth-feature .feat-text { font-size: 14px; }
+    .auth-feature .feat-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* Right form panel */
+    .auth-form-panel {
+      background: var(--dark-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 50px;
+    }
+    .auth-form-wrap { width: 100%; max-width: 420px; }
+    .auth-tabs { display: flex; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--radius-md); padding: 4px; margin-bottom: 36px; }
+    .auth-tab { flex: 1; padding: 10px; border-radius: calc(var(--radius-md) - 4px); text-align: center; font-size: 15px; font-weight: 600; cursor: pointer; transition: var(--transition); color: var(--text-muted); }
+    .auth-tab.active { background: var(--gold-gradient); color: #0d0d1a; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; display: block; }
+    .form-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 15px;
+      transition: var(--transition);
+    }
+    .form-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.06); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-input-wrap { position: relative; }
+    .form-input-wrap .toggle-pw { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; color: var(--text-muted); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-secondary); }
+    .form-check input { accent-color: var(--gold); width: 16px; height: 16px; }
+    .form-link { color: var(--gold); font-weight: 600; }
+    .form-link:hover { text-decoration: underline; }
+    .divider-or { display: flex; align-items: center; gap: 14px; margin: 24px 0; color: var(--text-muted); font-size: 13px; }
+    .divider-or::before, .divider-or::after { content:''; flex:1; height:1px; background: var(--dark-border); }
+    .social-auth { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .social-auth-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 11px; background: rgba(255,255,255,0.04); border: 1px solid var(--dark-border); border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: pointer; transition: var(--transition); color: var(--text-secondary); }
+    .social-auth-btn:hover { border-color: var(--gold); color: var(--text-primary); }
+    .strength-bar { height: 4px; border-radius: 2px; background: var(--dark-border); margin-top: 8px; overflow: hidden; }
+    .strength-fill { height: 100%; border-radius: 2px; transition: var(--transition); width: 0; }
+    .strength-text { font-size: 11px; margin-top: 4px; }
+    @media (max-width: 768px) {
+      .auth-page { grid-template-columns: 1fr; }
+      .auth-visual { display: none; }
+      .auth-form-panel { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Back link -->
+<div style="position:fixed;top:20px;left:20px;z-index:999;">
+  <a href="../index.html" class="btn btn-ghost btn-sm">← Back to Home</a>
+</div>
+
+<div class="auth-page">
+
+  <!-- LEFT VISUAL -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="auth-logo-big">AA</div>
+      <h2 class="font-playfair">Welcome to<br /><span class="text-gradient">ABHI & ACHAL</span></h2>
+      <p>Join millions of happy shoppers and enjoy an unbeatable premium shopping experience.</p>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="feat-icon">🚀</div>
+          <div>
+            <div class="feat-text">Lightning Fast Delivery</div>
+            <div class="feat-sub">Same-day & next-day delivery available</div>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="feat-icon">🔒</div>
+          <div>
+            <div class="feat-text">100% Secure & Safe</div>
+            <div class="feat-sub">Your data & payments are fully protected</div>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="feat-icon">🎁</div>
+          <div>
+            <div class="feat-text">Exclusive Member Deals</div>
+            <div class="feat-sub">Get 20% off on your first order</div>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="feat-icon">🔄</div>
+          <div>
+            <div class="feat-text">Hassle-Free Returns</div>
+            <div class="feat-sub">7-day no-question return policy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="auth-form-panel">
+    <div class="auth-form-wrap">
+
+      <!-- Brand on mobile -->
+      <div class="nav-logo" style="justify-content:center;margin-bottom:32px;display:none;" id="mobileBrand">
+        <div class="nav-logo-icon">AA</div>
+        <div class="nav-logo-text">
+          <div class="brand">ABHI &amp; ACHAL</div>
+          <div class="tagline">by A and A</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="loginTab" onclick="switchTab('login')">Login</div>
+        <div class="auth-tab" id="registerTab" onclick="switchTab('register')">Register</div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-wrap">
+            <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required />
+            <span class="toggle-pw" onclick="togglePw('loginPassword', this)">👁️</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+          <label class="form-check"><input type="checkbox" /> Remember me</label>
+          <a href="#" class="form-link" style="font-size:13px;">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-gold btn-lg btn-full">🔑 Login to Account</button>
+
+        <div class="divider-or">or continue with</div>
+        <div class="social-auth">
+          <button type="button" class="social-auth-btn" onclick="socialAuth('Google')">🌐 Google</button>
+          <button type="button" class="social-auth-btn" onclick="socialAuth('Facebook')">📘 Facebook</button>
+        </div>
+        <p style="text-align:center;font-size:14px;color:var(--text-muted);margin-top:24px;">
+          Don't have an account? <span class="form-link" style="cursor:pointer;" onclick="switchTab('register')">Sign up free →</span>
+        </p>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" onsubmit="handleRegister(event)" style="display:none;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" id="regFirstName" placeholder="Abhi" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" id="regLastName" placeholder="Sharma" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="regEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" id="regPhone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-wrap">
+            <input type="password" class="form-input" id="regPassword" placeholder="Min. 8 characters" required oninput="checkStrength(this.value)" />
+            <span class="toggle-pw" onclick="togglePw('regPassword', this)">👁️</span>
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <div class="strength-text" id="strengthText"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox" required />
+            I agree to the <a href="#" class="form-link">Terms of Service</a> and <a href="#" class="form-link">Privacy Policy</a>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-gold btn-lg btn-full">🚀 Create Account</button>
+        <div class="divider-or">or sign up with</div>
+        <div class="social-auth">
+          <button type="button" class="social-auth-btn" onclick="socialAuth('Google')">🌐 Google</button>
+          <button type="button" class="social-auth-btn" onclick="socialAuth('Facebook')">📘 Facebook</button>
+        </div>
+        <p style="text-align:center;font-size:14px;color:var(--text-muted);margin-top:24px;">
+          Already have an account? <span class="form-link" style="cursor:pointer;" onclick="switchTab('login')">Login →</span>
+        </p>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="../js/main.js"></script>
+<script>
+  function switchTab(tab) {
+    document.getElementById('loginTab').className = 'auth-tab' + (tab==='login'?' active':'');
+    document.getElementById('registerTab').className = 'auth-tab' + (tab==='register'?' active':'');
+    document.getElementById('loginForm').style.display = tab==='login' ? '' : 'none';
+    document.getElementById('registerForm').style.display = tab==='register' ? '' : 'none';
+  }
+
+  function togglePw(id, btn) {
+    const el = document.getElementById(id);
+    if (el.type === 'password') { el.type='text'; btn.textContent='🙈'; }
+    else { el.type='password'; btn.textContent='👁️'; }
+  }
+
+  function checkStrength(pw) {
+    const fill = document.getElementById('strengthFill');
+    const text = document.getElementById('strengthText');
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (/[A-Z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    const colors = ['','#e74c3c','#e67e22','#f1c40f','#2ecc71'];
+    const labels = ['','Weak','Fair','Good','Strong'];
+    fill.style.width = (score * 25) + '%';
+    fill.style.background = colors[score];
+    text.textContent = pw ? labels[score] : '';
+    text.style.color = colors[score];
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    showToast('✅ Login successful! Redirecting...', 'success');
+    setTimeout(() => { window.location.href = '../index.html'; }, 1500);
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    showToast('🎉 Account created! Welcome to ABHI & ACHAL!', 'success');
+    setTimeout(() => { window.location.href = '../index.html'; }, 1500);
+  }
+
+  function socialAuth(provider) {
+    showToast(`🔗 Connecting to ${provider}...`);
+    setTimeout(() => { showToast('✅ Logged in successfully!', 'success'); }, 1500);
+  }
+
+  // Show mobile brand on small screens
+  if (window.innerWidth <= 768) {
+    document.getElementById('mobileBrand').style.display = 'flex';
+  }
+</script>
+</body>
+</html>

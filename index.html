@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABHI & ACHAL — Premium E-Commerce</title>
+  <meta name="description" content="Shop premium products at ABHI & ACHAL — your trusted e-commerce destination. Best deals on electronics, fashion, home & more." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>" />
+</head>
+<body>
+
+<!-- ======== NAVBAR ======== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon">AA</div>
+        <div class="nav-logo-text">
+          <div class="brand">ABHI &amp; ACHAL</div>
+          <div class="tagline">by A and A</div>
+        </div>
+      </a>
+
+      <!-- Links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="pages/products.html" class="nav-link">Products</a></li>
+        <li><a href="pages/categories.html" class="nav-link">Categories</a></li>
+        <li><a href="pages/deals.html" class="nav-link">Deals 🔥</a></li>
+        <li><a href="pages/about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <button class="nav-icon-btn" title="Search" onclick="document.getElementById('searchBar').focus()">🔍</button>
+        <a href="pages/wishlist.html" class="nav-icon-btn" title="Wishlist">🤍</a>
+        <a href="pages/cart.html" class="nav-icon-btn" title="Cart" style="position:relative;">
+          🛒
+          <span class="cart-count" style="display:none">0</span>
+        </a>
+        <a href="pages/login.html" class="btn btn-gold btn-sm">Login</a>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ======== HERO ======== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles"></div>
+  <div class="container">
+    <div class="hero-content">
+      <!-- Left -->
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span>✨</span> New Arrivals — Summer 2026
+        </div>
+        <h1 class="hero-title font-playfair">
+          Shop <span class="text-gradient">Premium</span><br />
+          Products with<br />
+          Confidence
+        </h1>
+        <p class="hero-subtitle">
+          Discover thousands of curated products at unbeatable prices. 
+          Fast delivery, secure payments, and hassle-free returns — guaranteed.
+        </p>
+        <!-- Search bar -->
+        <div style="display:flex;gap:10px;margin-bottom:28px;max-width:500px;">
+          <input 
+            id="searchBar"
+            type="text" 
+            placeholder="Search products, brands, categories..." 
+            onkeydown="handleSearch(event)"
+            style="flex:1;padding:14px 20px;background:rgba(255,255,255,0.06);border:1px solid var(--dark-border);border-radius:var(--radius-md);color:var(--text-primary);font-size:15px;transition:var(--transition);"
+            onfocus="this.style.borderColor='var(--gold)'"
+            onblur="this.style.borderColor='var(--dark-border)'"
+          />
+          <button class="btn btn-gold" onclick="handleSearch({key:'Enter',target:document.getElementById('searchBar')})">Search</button>
+        </div>
+        <div class="hero-actions">
+          <a href="pages/products.html" class="btn btn-gold btn-lg pulse">🛍️ Shop Now</a>
+          <a href="pages/deals.html" class="btn btn-outline btn-lg">🔥 Today's Deals</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="num">50K+</div><div class="label">Products</div></div>
+          <div class="stat-item"><div class="num">2M+</div><div class="label">Customers</div></div>
+          <div class="stat-item"><div class="num">4.9★</div><div class="label">Rating</div></div>
+          <div class="stat-item"><div class="num">24/7</div><div class="label">Support</div></div>
+        </div>
+      </div>
+
+      <!-- Right — Floating Cards -->
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+
+          <!-- Card 1: Product -->
+          <div class="floating-card" style="top:0;right:0;width:270px;">
+            <div class="mini-product">
+              <div class="mini-product-img">📱</div>
+              <div class="mini-product-info">
+                <div class="name">iPhone 16 Pro</div>
+                <div class="price">₹1,19,900</div>
+                <div class="old-price">₹1,34,900</div>
+                <div class="rating-mini">⭐⭐⭐⭐⭐ <span style="color:var(--text-muted)">(2.4k)</span></div>
+              </div>
+            </div>
+            <button class="btn btn-gold btn-sm btn-full" style="margin-top:14px;" onclick="addToCart('p1','iPhone 16 Pro',119900,'📱')">Add to Cart</button>
+          </div>
+
+          <!-- Card 2: Order tracking -->
+          <div class="floating-card" style="top:160px;left:0;width:240px;">
+            <div class="order-label">📦 Order #AA2847</div>
+            <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Out for Delivery</div>
+            <div class="order-progress">
+              <div class="order-progress-fill"></div>
+            </div>
+            <div class="order-steps">
+              <span class="order-step done">✓ Placed</span>
+              <span class="order-step done">✓ Packed</span>
+              <span class="order-step done">✓ Shipped</span>
+              <span class="order-step" style="color:var(--gold);">● Arriving</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Deal -->
+          <div class="floating-card" style="bottom:0;right:30px;width:260px;">
+            <div class="deal-badge">
+              <div>
+                <div class="deal-label">⏰ Deal ends in</div>
+                <div class="deal-timer" id="dealTimer">05:42:18</div>
+              </div>
+              <span class="badge badge-red">50% OFF</span>
+            </div>
+            <div class="mini-product">
+              <div class="mini-product-img">👟</div>
+              <div class="mini-product-info">
+                <div class="name">Nike Air Max</div>
+                <div class="price">₹4,999 <span style="font-size:12px;color:var(--text-muted);text-decoration:line-through;font-weight:400;">₹9,999</span></div>
+                <div class="rating-mini">⭐⭐⭐⭐⭐ <span style="color:var(--text-muted)">(874)</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== TRUST BADGES ======== -->
+<div class="section-sm" style="background:var(--dark-card);border-top:1px solid var(--dark-border);border-bottom:1px solid var(--dark-border);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="font-size:32px;">🚚</div>
+        <div><div style="font-weight:700;font-size:15px;">Free Delivery</div><div style="font-size:13px;color:var(--text-muted);">On orders above ₹499</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="font-size:32px;">🔒</div>
+        <div><div style="font-weight:700;font-size:15px;">Secure Payment</div><div style="font-size:13px;color:var(--text-muted);">100% protected transactions</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="font-size:32px;">🔄</div>
+        <div><div style="font-weight:700;font-size:15px;">Easy Returns</div><div style="font-size:13px;color:var(--text-muted);">7-day hassle-free return</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="font-size:32px;">🎧</div>
+        <div><div style="font-weight:700;font-size:15px;">24/7 Support</div><div style="font-size:13px;color:var(--text-muted);">Expert customer service</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== CATEGORIES ======== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Browse</div>
+      <h2>Shop by <span class="text-gradient">Category</span></h2>
+      <p>Explore our wide range of product categories handpicked just for you</p>
+    </div>
+    <div class="categories-grid">
+      <a href="pages/products.html?cat=electronics" class="category-item">
+        <div class="cat-icon">📱</div>
+        <div class="cat-name">Electronics</div>
+        <div class="cat-count">1,240 items</div>
+      </a>
+      <a href="pages/products.html?cat=fashion" class="category-item">
+        <div class="cat-icon">👗</div>
+        <div class="cat-name">Fashion</div>
+        <div class="cat-count">3,580 items</div>
+      </a>
+      <a href="pages/products.html?cat=home" class="category-item">
+        <div class="cat-icon">🏠</div>
+        <div class="cat-name">Home & Living</div>
+        <div class="cat-count">920 items</div>
+      </a>
+      <a href="pages/products.html?cat=sports" class="category-item">
+        <div class="cat-icon">⚽</div>
+        <div class="cat-name">Sports</div>
+        <div class="cat-count">680 items</div>
+      </a>
+      <a href="pages/products.html?cat=beauty" class="category-item">
+        <div class="cat-icon">💄</div>
+        <div class="cat-name">Beauty</div>
+        <div class="cat-count">1,130 items</div>
+      </a>
+      <a href="pages/products.html?cat=books" class="category-item">
+        <div class="cat-icon">📚</div>
+        <div class="cat-name">Books</div>
+        <div class="cat-count">4,200 items</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FEATURED PRODUCTS ======== -->
+<section class="section" style="padding-top:0;" id="featured">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="label">Trending Now</div>
+      <h2>Featured <span class="text-gradient">Products</span></h2>
+      <p>Hand-curated bestsellers loved by thousands of customers</p>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex;gap:12px;justify-content:center;margin-bottom:40px;" id="productTabs">
+      <button class="btn btn-gold" onclick="filterProducts('all', this)">All</button>
+      <button class="btn btn-ghost" onclick="filterProducts('electronics', this)">Electronics</button>
+      <button class="btn btn-ghost" onclick="filterProducts('fashion', this)">Fashion</button>
+      <button class="btn btn-ghost" onclick="filterProducts('home', this)">Home</button>
+      <button class="btn btn-ghost" onclick="filterProducts('sports', this)">Sports</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+
+      <!-- Product 1 -->
+      <div class="product-card reveal" data-cat="electronics">
+        <div class="product-img-wrap">
+          <div class="product-img-inner">📱</div>
+          <div class="product-badges">
+            <span class="badge badge-gold">New</span>
+            <span class="badge badge-red">-12%</span>
+          </div>
+          <button class="product-wishlist" id="wl-p1" onclick="toggleWishlist(this,'p1','iPhone 16 Pro')">🤍</button>
+          <div class="product-actions">
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="addToCart('p1','iPhone 16 Pro',119900,'📱')">🛒 Add to Cart</button>
+            <button class="btn btn-ghost btn-sm">👁️</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Electronics</div>
+          <div class="product-name">iPhone 16 Pro Max 256GB</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(2,413)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹1,19,900</span>
+            <span class="price-old">₹1,34,900</span>
+            <span class="price-discount">12% off</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card reveal" data-cat="fashion">
+        <div class="product-img-wrap">
+          <div class="product-img-inner">👟</div>
+          <div class="product-badges">
+            <span class="badge badge-red">-50%</span>
+          </div>
+          <button class="product-wishlist" id="wl-p2" onclick="toggleWishlist(this,'p2','Nike Air Max')">🤍</button>
+          <div class="product-actions">
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="addToCart('p2','Nike Air Max 270',4999,'👟')">🛒 Add to Cart</button>
+            <button class="btn btn-ghost btn-sm">👁️</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Fashion</div>
+          <div class="product-name">Nike Air Max 270 Running Shoes</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(874)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹4,999</span>
+            <span class="price-old">₹9,999</span>
+            <span class="price-discount">50% off</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card reveal" data-cat="electronics">
+        <div class="product-img-wrap">
+          <div class="product-img-inner">💻</div>
+          <div class="product-badges">
+            <span class="badge badge-blue">Bestseller</span>
+          </div>
+          <button class="product-wishlist" id="wl-p3" onclick="toggleWishlist(this,'p3','MacBook Air')">🤍</button>
+          <div class="product-actions">
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="addToCart('p3','MacBook Air M3',99900,'💻')">🛒 Add to Cart</button>
+            <button class="btn btn-ghost btn-sm">👁️</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Electronics</div>
+          <div class="product-name">MacBook Air M3 13-inch 8GB RAM</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(1,120)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹99,900</span>
+            <span class="price-old">₹1,14,900</span>
+            <span class="price-discount">13% off</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card reveal" data-cat="home">
+        <div class="product-img-wrap">
+          <div class="product-img-inner">🛋️</div>
+          <div class="product-badges">
+            <span class="badge badge-green">In Stock</span>
+          </div>
+          <button class="product-wishlist" id="wl-p4" onclick="toggleWishlist(this,'p4','Premium Sofa')">🤍</button>
+          <div class="product-actions">
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="addToCart('p4','Premium Sofa',24999,'🛋️')">🛒 Add to Cart</button>
+            <button class="btn btn-ghost btn-sm">👁️</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Home & Living</div>
+          <div class="product-name">Premium 3-Seater Velvet Sofa</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(356)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹24,999</span>
+            <span class="price-old">₹39,999</span>
+            <span class="price-discount">37% off</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card reveal" data-cat="electronics">
+        <div class="product-img-wrap">
+          <div class="product-img-inner">🎧</div>
+          <div class="product-badges">
+            <span class="badge badge-gold">Top Rated</span>
+          </div>
+          <button class="product-wishlist" id="wl-p5" onclick="toggleWishlist(this,'p5','Sony WH-1000XM5')">🤍</button>
+          <div class="product-actions">
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="addToCart('p5','Sony WH-1000XM5',24990,'🎧')">🛒 Add to Cart</button>
+            <button class="btn btn-ghost btn-sm">👁️</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Electronics</div>
+          <div class="product-name">Sony WH-1000XM5 Wireless Headphones</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(3,210)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹24,990</span>
+            <span class="price-old">₹34,990</span>
+            <span class="price-discount">28% off</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card reveal" data-cat="fashion">
+        <div class="product-img-wrap">
+          <div class="product-img-inner">👜</div>
+          <div class="product-badges">
+            <span class="badge badge-red">Limited</span>
+          </div>
+          <button class="product-wishlist" id="wl-p6" onclick="toggleWishlist(this,'p6','Leather Handbag')">🤍</button>
+          <div class="product-actions">
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="addToCart('p6','Leather Handbag',3499,'👜')">🛒 Add to Cart</button>
+            <button class="btn btn-ghost btn-sm">👁️</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Fashion</div>
+          <div class="product-name">Premium Genuine Leather Handbag</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(621)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹3,499</span>
+            <span class="price-old">₹6,999</span>
+            <span class="price-discount">50% off</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card reveal" data-cat="sports">
+        <div class="product-img-wrap">
+          <div class="product-img-inner">🏋️</div>
+          <div class="product-badges">
+            <span class="badge badge-green">New</span>
+          </div>
+          <button class="product-wishlist" id="wl-p7" onclick="toggleWishlist(this,'p7','Fitness Band')">🤍</button>
+          <div class="product-actions">
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="addToCart('p7','Smart Fitness Band',2499,'🏋️')">🛒 Add to Cart</button>
+            <button class="btn btn-ghost btn-sm">👁️</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Sports</div>
+          <div class="product-name">Smart Fitness Band Pro with GPS</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(987)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹2,499</span>
+            <span class="price-old">₹4,999</span>
+            <span class="price-discount">50% off</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card reveal" data-cat="home">
+        <div class="product-img-wrap">
+          <div class="product-img-inner">☕</div>
+          <div class="product-badges">
+            <span class="badge badge-gold">Popular</span>
+          </div>
+          <button class="product-wishlist" id="wl-p8" onclick="toggleWishlist(this,'p8','Coffee Maker')">🤍</button>
+          <div class="product-actions">
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="addToCart('p8','Espresso Coffee Maker',8999,'☕')">🛒 Add to Cart</button>
+            <button class="btn btn-ghost btn-sm">👁️</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Home & Living</div>
+          <div class="product-name">Barista Espresso Coffee Maker 1.5L</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(1,450)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹8,999</span>
+            <span class="price-old">₹12,999</span>
+            <span class="price-discount">31% off</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:50px;">
+      <a href="pages/products.html" class="btn btn-outline btn-lg">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PROMO BANNER ======== -->
+<section class="section-sm">
+  <div class="container">
+    <div class="promo-banner reveal">
+      <div>
+        <span class="badge badge-red" style="margin-bottom:16px;">🎉 Limited Offer</span>
+        <h2>Get <span class="text-gradient">20% OFF</span> on Your First Order!</h2>
+        <p>Sign up today and enjoy exclusive discounts, early access to sales, and premium member benefits.</p>
+        <div class="promo-code">
+          <span class="code">WELCOME20</span>
+          <span class="copy-btn" onclick="copyCode('WELCOME20')">📋 Copy</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <a href="pages/login.html" class="btn btn-gold btn-lg">🚀 Claim Offer</a>
+        <a href="pages/products.html" class="btn btn-outline">Browse Products</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== TESTIMONIALS ======== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="label">What Customers Say</div>
+      <h2>Loved by <span class="text-gradient">Millions</span></h2>
+      <p>Real reviews from real customers who trust ABHI & ACHAL</p>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Absolutely love shopping here! The products are genuine, packaging is amazing, and delivery was faster than expected. Will definitely order again!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <div class="author-name">Priya Sharma</div>
+            <div class="author-location">📍 Mumbai, MH</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Best e-commerce platform I've used. The return process was seamless and customer support resolved my query within minutes. Highly recommended!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Rahul Verma</div>
+            <div class="author-location">📍 Bangalore, KA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Great deals and authentic products! Got the Sony headphones at 28% off and they arrived in perfect condition in just 2 days. Fantastic experience!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Anjali Patel</div>
+            <div class="author-location">📍 Ahmedabad, GJ</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======== NEWSLETTER ======== -->
+<div class="newsletter-section reveal">
+  <div class="container">
+    <div class="badge badge-gold" style="margin:0 auto 20px;width:fit-content;">📧 Newsletter</div>
+    <h2>Stay in the <span class="text-gradient">Loop</span></h2>
+    <p>Subscribe to get exclusive deals, new arrivals, and personalized offers delivered to your inbox.</p>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Enter your email address" required />
+      <button type="submit" class="btn btn-gold">Subscribe 🎁</button>
+    </form>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:12px;">No spam. Unsubscribe anytime. 100% free.</p>
+  </div>
+</div>
+
+<!-- ======== FOOTER ======== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px;">
+          <div class="nav-logo-icon">AA</div>
+          <div class="nav-logo-text">
+            <div class="brand">ABHI &amp; ACHAL</div>
+            <div class="tagline">by A and A</div>
+          </div>
+        </div>
+        <p>Your trusted premium e-commerce destination. Quality products, unbeatable prices, and a shopping experience you'll love.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">📘</a>
+          <a href="#" class="social-link" title="Instagram">📸</a>
+          <a href="#" class="social-link" title="Twitter">🐦</a>
+          <a href="#" class="social-link" title="YouTube">▶️</a>
+          <a href="#" class="social-link" title="WhatsApp">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pages/products.html">All Products</a></li>
+          <li><a href="pages/deals.html">Today's Deals</a></li>
+          <li><a href="pages/about.html">About Us</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul class="footer-links">
+          <li><a href="#">My Account</a></li>
+          <li><a href="pages/cart.html">Shopping Cart</a></li>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:support@abhiachal.com">📧 support@abhiachal.com</a></li>
+          <li><a href="tel:+911234567890">📞 +91 12345 67890</a></li>
+          <li><a href="#">📍 Mumbai, Maharashtra</a></li>
+          <li style="margin-top:16px;font-size:13px;color:var(--text-muted);">Mon-Sat: 9AM - 8PM IST</li>
+        </ul>
+        <div style="margin-top:20px;">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">We Accept</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="padding:4px 10px;background:rgba(255,255,255,0.05);border:1px solid var(--dark-border);border-radius:6px;font-size:11px;">💳 UPI</span>
+            <span style="padding:4px 10px;background:rgba(255,255,255,0.05);border:1px solid var(--dark-border);border-radius:6px;font-size:11px;">🏦 NetBanking</span>
+            <span style="padding:4px 10px;background:rgba(255,255,255,0.05);border:1px solid var(--dark-border);border-radius:6px;font-size:11px;">💰 COD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ABHI & ACHAL. All rights reserved.</span>
+      <span>Made with ❤️ in India</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#" style="color:var(--text-muted);font-size:13px;">Privacy Policy</a>
+        <a href="#" style="color:var(--text-muted);font-size:13px;">Terms of Service</a>
+        <a href="#" style="color:var(--text-muted);font-size:13px;">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ======== TOAST CONTAINER ======== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ======== SCRIPTS ======== -->
+<script src="js/main.js"></script>
+<script>
+  // Product filter tabs
+  function filterProducts(cat, btn) {
+    // Update button styles
+    document.querySelectorAll('#productTabs button').forEach(b => {
+      b.className = 'btn btn-ghost';
+    });
+    btn.className = 'btn btn-gold';
+
+    // Filter products
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+        card.style.animation = 'fadeInUp 0.4s ease';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Newsletter
+  function subscribeNewsletter(e) {
+    e.preventDefault();
+    const email = document.getElementById('newsletterEmail').value;
+    showToast(`🎉 Subscribed! Check ${email} for your welcome gift.`, 'success');
+    document.getElementById('newsletterEmail').value = '';
+  }
+</script>
+</body>
+</html>

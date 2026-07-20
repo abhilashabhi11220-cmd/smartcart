@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart — ABHI & ACHAL</title>
+  <meta name="description" content="Review your cart and proceed to checkout at ABHI & ACHAL." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .cart-page { padding-top: 100px; min-height: 100vh; padding-bottom: 80px; }
+    .cart-layout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: flex-start; }
+    .cart-items { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--radius-lg); overflow: hidden; }
+    .cart-header { padding: 22px 28px; border-bottom: 1px solid var(--dark-border); display: flex; align-items: center; justify-content: space-between; }
+    .cart-header h2 { font-size: 18px; font-weight: 700; }
+    .cart-item { padding: 22px 28px; border-bottom: 1px solid var(--dark-border); display: flex; align-items: center; gap: 20px; transition: var(--transition); }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item:hover { background: rgba(255,255,255,0.02); }
+    .cart-item-img { width: 80px; height: 80px; border-radius: var(--radius-md); background: linear-gradient(135deg,#1a1a30,#0d0d20); display: flex; align-items: center; justify-content: center; font-size: 40px; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-cat { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .cart-item-name { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .cart-item-price { font-size: 18px; font-weight: 800; color: var(--gold); }
+    .cart-item-old { font-size: 13px; color: var(--text-muted); text-decoration: line-through; margin-left: 8px; }
+    .qty-control { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+    .qty-btn { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid var(--dark-border); color: var(--text-primary); font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+    .qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .qty-val { font-size: 16px; font-weight: 700; min-width: 28px; text-align: center; }
+    .remove-btn { padding: 8px 16px; background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); border-radius: var(--radius-sm); color: var(--accent-red); font-size: 13px; cursor: pointer; transition: var(--transition); }
+    .remove-btn:hover { background: rgba(231,76,60,0.2); }
+
+    /* Order Summary */
+    .order-summary { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--radius-lg); padding: 28px; position: sticky; top: 90px; }
+    .order-summary h3 { font-size: 18px; font-weight: 700; margin-bottom: 24px; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 14px; color: var(--text-secondary); }
+    .summary-row.total { font-size: 18px; font-weight: 800; color: var(--text-primary); border-top: 1px solid var(--dark-border); padding-top: 16px; margin-top: 4px; }
+    .summary-row .val-gold { color: var(--gold); }
+    .promo-input-wrap { display: flex; gap: 8px; margin: 20px 0; }
+    .promo-input {
+      flex: 1; padding: 10px 14px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--dark-border);
+      border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px;
+    }
+    .promo-input:focus { border-color: var(--gold); }
+    .secure-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .secure-badge { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+    .empty-cart { text-align: center; padding: 80px 40px; }
+    .empty-cart .icon { font-size: 80px; margin-bottom: 24px; }
+    .empty-cart h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+    .empty-cart p { font-size: 15px; color: var(--text-muted); margin-bottom: 30px; }
+    @media (max-width: 900px) { .cart-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon">AA</div>
+        <div class="nav-logo-text">
+          <div class="brand">ABHI &amp; ACHAL</div>
+          <div class="tagline">by A and A</div>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="products.html" class="nav-link">Products</a></li>
+        <li><a href="deals.html" class="nav-link">Deals 🔥</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="wishlist.html" class="nav-icon-btn">🤍</a>
+        <a href="cart.html" class="nav-icon-btn" style="position:relative;">
+          🛒<span class="cart-count" style="display:none">0</span>
+        </a>
+        <a href="login.html" class="btn btn-gold btn-sm">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="cart-page">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:30px;font-size:13px;color:var(--text-muted);">
+      <a href="../index.html" style="color:var(--text-muted);">Home</a>
+      <span>›</span>
+      <span style="color:var(--gold);">Shopping Cart</span>
+    </div>
+
+    <div class="cart-layout" id="cartLayout">
+      <!-- CART ITEMS -->
+      <div>
+        <div class="cart-items" id="cartItemsContainer">
+          <div class="cart-header">
+            <h2>🛒 Shopping Cart <span id="cartItemCount" style="font-size:14px;color:var(--text-muted);font-weight:400;">(0 items)</span></h2>
+            <button class="btn btn-ghost btn-sm" onclick="clearCart()">🗑 Clear All</button>
+          </div>
+          <div id="cartItemsList"></div>
+        </div>
+
+        <!-- Continue shopping -->
+        <div style="margin-top:16px;">
+          <a href="products.html" class="btn btn-outline">← Continue Shopping</a>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="order-summary" id="orderSummary">
+        <h3>Order Summary</h3>
+
+        <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">₹0</span></div>
+        <div class="summary-row"><span>Discount</span><span id="summaryDiscount" class="val-gold">-₹0</span></div>
+        <div class="summary-row"><span>Delivery</span><span id="summaryDelivery" style="color:var(--accent-green);">FREE</span></div>
+        <div class="summary-row"><span>GST (18%)</span><span id="summaryGst">₹0</span></div>
+        <div class="summary-row total"><span>Total</span><span id="summaryTotal" class="val-gold">₹0</span></div>
+
+        <!-- Promo code -->
+        <div class="promo-input-wrap">
+          <input type="text" class="promo-input" id="promoInput" placeholder="Enter promo code..." />
+          <button class="btn btn-outline btn-sm" onclick="applyPromo()">Apply</button>
+        </div>
+        <div id="promoMsg" style="font-size:12px;margin-top:-8px;margin-bottom:8px;"></div>
+
+        <a href="checkout.html" class="btn btn-gold btn-lg btn-full" id="checkoutBtn">
+          🔒 Proceed to Checkout
+        </a>
+
+        <div class="secure-badges">
+          <span class="secure-badge">🔒 SSL Secured</span>
+          <span class="secure-badge">💳 All payments accepted</span>
+          <span class="secure-badge">🔄 Easy returns</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="../js/main.js"></script>
+<script>
+  function renderCart() {
+    const list = document.getElementById('cartItemsList');
+    const countEl = document.getElementById('cartItemCount');
+
+    if (!cart.length) {
+      list.innerHTML = `
+        <div class="empty-cart">
+          <div class="icon">🛒</div>
+          <h3>Your cart is empty</h3>
+          <p>Looks like you haven't added anything yet. Start shopping and discover great deals!</p>
+          <a href="products.html" class="btn btn-gold btn-lg">🛍️ Start Shopping</a>
+        </div>`;
+      countEl.textContent = '(0 items)';
+      updateSummary();
+      return;
+    }
+
+    countEl.textContent = `(${cart.reduce((s,i)=>s+i.qty,0)} items)`;
+    list.innerHTML = cart.map(item => `
+      <div class="cart-item" id="ci-${item.id}">
+        <div class="cart-item-img">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+            <span class="cart-item-price">₹${item.price.toLocaleString()}</span>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+            <button class="remove-btn" onclick="removeItem('${item.id}')">🗑 Remove</button>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:18px;font-weight:800;color:var(--gold);">₹${(item.price * item.qty).toLocaleString()}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${item.qty} × ₹${item.price.toLocaleString()}</div>
+        </div>
+      </div>
+    `).join('');
+    updateSummary();
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) { removeItem(id); return; }
+    saveCart();
+    renderCart();
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(i => i.id !== id);
+    saveCart();
+    renderCart();
+    showToast('Item removed from cart.');
+  }
+
+  function clearCart() {
+    cart = [];
+    saveCart();
+    renderCart();
+    showToast('Cart cleared!');
+  }
+
+  function updateSummary() {
+    const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const discount = Math.floor(subtotal * 0.1);
+    const gst = Math.floor((subtotal - discount) * 0.18);
+    const total = subtotal - discount + gst;
+    const delivery = subtotal > 499 ? 0 : 49;
+
+    document.getElementById('summarySubtotal').textContent = '₹' + subtotal.toLocaleString();
+    document.getElementById('summaryDiscount').textContent = '-₹' + discount.toLocaleString();
+    document.getElementById('summaryDelivery').textContent = delivery === 0 ? 'FREE' : '₹' + delivery;
+    document.getElementById('summaryGst').textContent = '₹' + gst.toLocaleString();
+    document.getElementById('summaryTotal').textContent = '₹' + (total + delivery).toLocaleString();
+  }
+
+  let promoApplied = false;
+  function applyPromo() {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    const msg = document.getElementById('promoMsg');
+    if (code === 'WELCOME20') {
+      msg.style.color = 'var(--accent-green)';
+      msg.textContent = '✅ Code WELCOME20 applied! Extra 20% off added.';
+      promoApplied = true;
+      showToast('🎉 Promo code applied!', 'success');
+    } else if (code === '') {
+      msg.style.color = 'var(--accent-red)';
+      msg.textContent = '⚠️ Please enter a promo code.';
+    } else {
+      msg.style.color = 'var(--accent-red)';
+      msg.textContent = '❌ Invalid promo code. Try WELCOME20';
+    }
+  }
+
+  // Init
+  renderCart();
+</script>
+</body>
+</html>

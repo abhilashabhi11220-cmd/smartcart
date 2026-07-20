@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — ABHI & ACHAL</title>
+  <meta name="description" content="Browse thousands of premium products at ABHI & ACHAL. Filter by category, price, and rating." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .products-page { padding-top: 90px; min-height: 100vh; }
+    .filter-sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+    .filter-group { margin-bottom: 28px; }
+    .filter-group:last-child { margin-bottom: 0; }
+    .filter-group h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 16px; }
+    .filter-option { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; }
+    .filter-option input[type="checkbox"] { accent-color: var(--gold); width: 16px; height: 16px; }
+    .filter-option label { font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: var(--transition); }
+    .filter-option:hover label { color: var(--gold); }
+    .filter-option .count { font-size: 12px; color: var(--text-muted); margin-left: auto; }
+    .price-range { display: flex; gap: 8px; align-items: center; }
+    .price-input {
+      flex: 1;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 13px;
+      width: 90px;
+    }
+    .price-input:focus { border-color: var(--gold); }
+    .products-main { flex: 1; min-width: 0; }
+    .products-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .result-count { font-size: 14px; color: var(--text-muted); }
+    .result-count strong { color: var(--text-primary); }
+    .sort-select {
+      padding: 10px 16px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .sort-select:focus { border-color: var(--gold); }
+    .view-toggle { display: flex; gap: 8px; }
+    .view-btn {
+      width: 38px; height: 38px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition);
+      font-size: 16px; color: var(--text-secondary);
+    }
+    .view-btn.active, .view-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+    .search-bar-wrap {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .search-input-full {
+      flex: 1;
+      padding: 12px 18px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 15px;
+      transition: var(--transition);
+    }
+    .search-input-full:focus { border-color: var(--gold); }
+    .active-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50px;
+      font-size: 12px; color: var(--gold);
+      cursor: pointer;
+    }
+    .filter-tag:hover { background: rgba(201,168,76,0.2); }
+    .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 50px; }
+    .page-btn {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition); font-size: 14px;
+    }
+    .page-btn.active, .page-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+    .page-btn.active { background: var(--gold-gradient); color: #0d0d1a; border-color: transparent; }
+    .star-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+    .star-btn {
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 13px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--dark-border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .star-btn:hover, .star-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon">AA</div>
+        <div class="nav-logo-text">
+          <div class="brand">ABHI &amp; ACHAL</div>
+          <div class="tagline">by A and A</div>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="products.html" class="nav-link active">Products</a></li>
+        <li><a href="categories.html" class="nav-link">Categories</a></li>
+        <li><a href="deals.html" class="nav-link">Deals 🔥</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="wishlist.html" class="nav-icon-btn">🤍</a>
+        <a href="cart.html" class="nav-icon-btn" style="position:relative;">
+          🛒<span class="cart-count" style="display:none">0</span>
+        </a>
+        <a href="login.html" class="btn btn-gold btn-sm">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="products-page">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div style="display:flex;align-items:center;gap:8px;padding:24px 0 20px;font-size:13px;color:var(--text-muted);">
+      <a href="../index.html" style="color:var(--text-muted);">Home</a>
+      <span>›</span>
+      <span style="color:var(--gold);">All Products</span>
+    </div>
+
+    <div style="display:flex;gap:28px;align-items:flex-start;">
+
+      <!-- SIDEBAR -->
+      <div class="filter-sidebar">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+          <h3 style="font-size:16px;font-weight:700;">Filters</h3>
+          <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Clear All</button>
+        </div>
+
+        <!-- Categories -->
+        <div class="filter-group">
+          <h4>Category</h4>
+          <div class="filter-option"><input type="checkbox" id="cat-all" checked onchange="applyFilters()"><label for="cat-all">All Products</label><span class="count">12,500</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat-electronics" onchange="applyFilters()"><label for="cat-electronics">Electronics</label><span class="count">1,240</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat-fashion" onchange="applyFilters()"><label for="cat-fashion">Fashion</label><span class="count">3,580</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat-home" onchange="applyFilters()"><label for="cat-home">Home & Living</label><span class="count">920</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat-sports" onchange="applyFilters()"><label for="cat-sports">Sports</label><span class="count">680</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat-beauty" onchange="applyFilters()"><label for="cat-beauty">Beauty</label><span class="count">1,130</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat-books" onchange="applyFilters()"><label for="cat-books">Books</label><span class="count">4,200</span></div>
+        </div>
+
+        <!-- Price -->
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <div class="price-range">
+            <input type="number" class="price-input" placeholder="₹ Min" id="priceMin" />
+            <span style="color:var(--text-muted);">—</span>
+            <input type="number" class="price-input" placeholder="₹ Max" id="priceMax" />
+          </div>
+          <button class="btn btn-outline btn-sm btn-full" style="margin-top:12px;" onclick="applyFilters()">Apply</button>
+        </div>
+
+        <!-- Rating -->
+        <div class="filter-group">
+          <h4>Rating</h4>
+          <div class="star-filter">
+            <button class="star-btn" onclick="this.classList.toggle('active')">⭐ 4+</button>
+            <button class="star-btn" onclick="this.classList.toggle('active')">⭐ 3+</button>
+            <button class="star-btn" onclick="this.classList.toggle('active')">⭐ 2+</button>
+          </div>
+        </div>
+
+        <!-- Discount -->
+        <div class="filter-group">
+          <h4>Discount</h4>
+          <div class="filter-option"><input type="checkbox" id="disc-10"><label for="disc-10">10% and above</label></div>
+          <div class="filter-option"><input type="checkbox" id="disc-25"><label for="disc-25">25% and above</label></div>
+          <div class="filter-option"><input type="checkbox" id="disc-50"><label for="disc-50">50% and above</label></div>
+        </div>
+
+        <!-- Availability -->
+        <div class="filter-group">
+          <h4>Availability</h4>
+          <div class="filter-option"><input type="checkbox" id="instock" checked><label for="instock">In Stock</label></div>
+          <div class="filter-option"><input type="checkbox" id="outstock"><label for="outstock">Out of Stock</label></div>
+        </div>
+      </div>
+
+      <!-- MAIN PRODUCTS -->
+      <div class="products-main">
+        <!-- Search bar -->
+        <div class="search-bar-wrap">
+          <input type="text" class="search-input-full" id="productSearch" placeholder="🔍  Search products..." oninput="searchProducts(this.value)" />
+          <button class="btn btn-gold">Search</button>
+        </div>
+
+        <!-- Active Filters -->
+        <div class="active-filters" id="activeFilters">
+          <span class="filter-tag">All Products ✕</span>
+          <span class="filter-tag">In Stock ✕</span>
+        </div>
+
+        <!-- Header -->
+        <div class="products-header">
+          <div class="result-count">Showing <strong id="resultCount">50+</strong> results</div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <select class="sort-select" id="sortBy" onchange="sortProducts()">
+              <option value="popular">Sort: Most Popular</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest First</option>
+              <option value="discount">Best Discount</option>
+            </select>
+            <div class="view-toggle">
+              <button class="view-btn active" id="gridViewBtn" onclick="setView('grid', this)" title="Grid View">⊞</button>
+              <button class="view-btn" id="listViewBtn" onclick="setView('list', this)" title="List View">☰</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid -->
+        <div class="products-grid" id="productsGrid">
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">📱</div>
+              <div class="product-badges"><span class="badge badge-gold">New</span><span class="badge badge-red">-12%</span></div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p1','iPhone 16 Pro')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p1','iPhone 16 Pro',119900,'📱')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Electronics</div><div class="product-name">iPhone 16 Pro Max 256GB</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(2,413)</span></div><div class="product-price"><span class="price-current">₹1,19,900</span><span class="price-old">₹1,34,900</span><span class="price-discount">12% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">👟</div>
+              <div class="product-badges"><span class="badge badge-red">-50%</span></div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p2','Nike Air Max')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p2','Nike Air Max',4999,'👟')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Fashion</div><div class="product-name">Nike Air Max 270 Running Shoes</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(874)</span></div><div class="product-price"><span class="price-current">₹4,999</span><span class="price-old">₹9,999</span><span class="price-discount">50% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">💻</div>
+              <div class="product-badges"><span class="badge badge-blue">Bestseller</span></div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p3','MacBook Air M3')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p3','MacBook Air M3',99900,'💻')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Electronics</div><div class="product-name">MacBook Air M3 13-inch 8GB</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(1,120)</span></div><div class="product-price"><span class="price-current">₹99,900</span><span class="price-old">₹1,14,900</span><span class="price-discount">13% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">🎧</div>
+              <div class="product-badges"><span class="badge badge-gold">Top Rated</span></div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p5','Sony WH-1000XM5')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p5','Sony WH-1000XM5',24990,'🎧')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Electronics</div><div class="product-name">Sony WH-1000XM5 Wireless Headphones</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(3,210)</span></div><div class="product-price"><span class="price-current">₹24,990</span><span class="price-old">₹34,990</span><span class="price-discount">28% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">🛋️</div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p4','Premium Sofa')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p4','Premium Sofa',24999,'🛋️')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Home & Living</div><div class="product-name">Premium 3-Seater Velvet Sofa</div><div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(356)</span></div><div class="product-price"><span class="price-current">₹24,999</span><span class="price-old">₹39,999</span><span class="price-discount">37% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">👜</div>
+              <div class="product-badges"><span class="badge badge-red">Limited</span></div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p6','Leather Handbag')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p6','Leather Handbag',3499,'👜')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Fashion</div><div class="product-name">Premium Genuine Leather Handbag</div><div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(621)</span></div><div class="product-price"><span class="price-current">₹3,499</span><span class="price-old">₹6,999</span><span class="price-discount">50% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">⌚</div>
+              <div class="product-badges"><span class="badge badge-gold">New</span></div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p9','Apple Watch')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p9','Apple Watch Series 10',44900,'⌚')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Electronics</div><div class="product-name">Apple Watch Series 10 GPS 46mm</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(1,890)</span></div><div class="product-price"><span class="price-current">₹44,900</span><span class="price-old">₹49,900</span><span class="price-discount">10% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">📺</div>
+              <div class="product-badges"><span class="badge badge-blue">4K Ultra HD</span></div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p10','Samsung TV')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p10','Samsung 55 4K TV',49990,'📺')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Electronics</div><div class="product-name">Samsung 55" Crystal 4K UHD Smart TV</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(2,740)</span></div><div class="product-price"><span class="price-current">₹49,990</span><span class="price-old">₹74,990</span><span class="price-discount">33% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">🏋️</div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p7','Fitness Band')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p7','Smart Fitness Band',2499,'🏋️')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Sports</div><div class="product-name">Smart Fitness Band Pro with GPS</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(987)</span></div><div class="product-price"><span class="price-current">₹2,499</span><span class="price-old">₹4,999</span><span class="price-discount">50% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">☕</div>
+              <div class="product-badges"><span class="badge badge-gold">Popular</span></div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p8','Coffee Maker')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p8','Espresso Coffee Maker',8999,'☕')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Home & Living</div><div class="product-name">Barista Espresso Coffee Maker 1.5L</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(1,450)</span></div><div class="product-price"><span class="price-current">₹8,999</span><span class="price-old">₹12,999</span><span class="price-discount">31% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">🎮</div>
+              <div class="product-badges"><span class="badge badge-green">In Stock</span></div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p11','PS5')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p11','PlayStation 5',54990,'🎮')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Electronics</div><div class="product-name">PlayStation 5 Console Disc Edition</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(5,210)</span></div><div class="product-price"><span class="price-current">₹54,990</span><span class="price-old">₹59,990</span><span class="price-discount">8% off</span></div></div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-img-wrap"><div class="product-img-inner">🌿</div>
+              <button class="product-wishlist" onclick="toggleWishlist(this,'p12','Air Purifier')">🤍</button>
+              <div class="product-actions"><button class="btn btn-gold btn-sm" style="flex:1" onclick="addToCart('p12','Air Purifier Pro',12999,'🌿')">🛒 Add</button><button class="btn btn-ghost btn-sm">👁️</button></div>
+            </div>
+            <div class="product-info"><div class="product-category">Home & Living</div><div class="product-name">Dyson Air Purifier HEPA Pro 2026</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(730)</span></div><div class="product-price"><span class="price-current">₹12,999</span><span class="price-old">₹19,999</span><span class="price-discount">35% off</span></div></div>
+          </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="page-btn active">1</button>
+          <button class="page-btn" onclick="this.parentElement.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">2</button>
+          <button class="page-btn" onclick="this.parentElement.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">3</button>
+          <button class="page-btn" onclick="this.parentElement.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">4</button>
+          <button class="page-btn">…</button>
+          <button class="page-btn" onclick="this.parentElement.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">20</button>
+          <button class="page-btn">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="../js/main.js"></script>
+<script>
+  function setView(view, btn) {
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const grid = document.getElementById('productsGrid');
+    if (view === 'list') {
+      grid.style.gridTemplateColumns = '1fr';
+    } else {
+      grid.style.gridTemplateColumns = '';
+      grid.className = 'products-grid';
+    }
+  }
+  function applyFilters() { showToast('✅ Filters applied!', 'success'); }
+  function clearFilters() { showToast('Filters cleared.'); }
+  function searchProducts(q) {
+    document.querySelectorAll('.product-card').forEach(card => {
+      const name = card.querySelector('.product-name')?.textContent.toLowerCase() || '';
+      card.style.display = !q || name.includes(q.toLowerCase()) ? '' : 'none';
+    });
+  }
+  function sortProducts() { showToast('🔄 Sorting products...'); }
+</script>
+</body>
+</html>
